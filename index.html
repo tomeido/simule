@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMULE — 우리는 시뮬레이션 안에 있는가?</title>
+  <meta name="description" content="니콜라스 보스트롬의 시뮬레이션 가설을 시각적으로 체험하는 인터랙티브 사이트." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SVG defs reused across the page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   0 0 0 0.06 0"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ GLOBAL NAV ============ -->
+  <header class="global-nav">
+    <div class="global-nav-inner">
+      <a class="brand" href="#top" aria-label="SIMULE home">SIMULE</a>
+      <nav>
+        <a href="#trilemma">Trilemma</a>
+        <a href="#nested">Recursion</a>
+        <a href="#odds">Probability</a>
+        <a href="#quote">Reference</a>
+      </nav>
+      <span class="t-nav-link nav-meta">v 1.0 · 2026</span>
+    </div>
+  </header>
+
+  <!-- ============ SUB NAV ============ -->
+  <div class="sub-nav">
+    <div class="sub-nav-inner">
+      <span class="title">시뮬레이션 가설</span>
+      <div class="right">
+        <a href="#trilemma">개요</a>
+        <a href="#odds">계산</a>
+        <a href="https://ko.m.wikipedia.org/wiki/%EB%AA%A8%EC%9D%98%EC%8B%A4%ED%97%98_%EA%B0%80%EC%84%A4" target="_blank" rel="noopener" class="primary-text">위키백과 ›</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <p class="kicker">SIMULATION&nbsp;&nbsp;HYPOTHESIS</p>
+        <h1 class="hero-title">
+          <span class="line" style="--i:1">당신은</span>
+          <span class="line accent" style="--i:2">시뮬레이션</span>
+          <span class="line" style="--i:3">안에 있다.</span>
+        </h1>
+        <p class="lede hero-lede">
+          철학자 <em>Nick&nbsp;Bostrom</em>은 우리가 사는 우주가 어느 후기
+          문명의 컴퓨터 시뮬레이션일 가능성이 높다고 제안했습니다.
+          이 페이지는 그 주장을 직접 보고, 굴려보고, 떨어져 보는 공간입니다.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#trilemma">실험 시작</a>
+          <a class="btn btn-secondary-pill btn-on-dark" href="#quote">원문 보기 ›</a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-cell">
+            <span class="dot pulse"></span>
+            <span class="label">PROCESS</span>
+            <span class="value">reality.exe</span>
+          </span>
+          <span class="meta-sep"></span>
+          <span class="meta-cell">
+            <span class="label">STATUS</span>
+            <span class="value highlight">RUNNING</span>
+          </span>
+          <span class="meta-sep"></span>
+          <span class="meta-cell">
+            <span class="label">SEED</span>
+            <span class="value" id="seed">0x000000</span>
+          </span>
+        </div>
+      </div>
+
+      <span class="scroll-hint" aria-hidden="true">
+        <span>SCROLL</span>
+        <span class="line-down"></span>
+      </span>
+    </section>
+
+    <!-- ============ §01 TRILEMMA ============ -->
+    <section id="trilemma" class="tile parchment">
+      <div class="tile-inner">
+        <p class="kicker">§01&nbsp;&nbsp;—&nbsp;&nbsp;TRILEMMA</p>
+        <h2 class="t-display-lg">셋 중 하나는 참이다.</h2>
+        <p class="lede">
+          보스트롬이 정리한 시뮬레이션 가설은 세 가지 명제로 이루어집니다.
+          어느 것이 참이든, 우리는 ‘기저 현실’이라 부르는 것에서 멀어집니다.
+        </p>
+
+        <div class="trilemma-grid">
+          <!-- CARD 1 -->
+          <article class="util-card">
+            <div class="card-head">
+              <span class="card-num">01</span>
+              <span class="card-tag">POSSIBILITY</span>
+            </div>
+            <div class="card-body">
+              <h3>가능성</h3>
+              <p>어느 문명이 인공 의식을 갖춘 개체군을 포함한 컴퓨터 시뮬레이션을 만들 수 있다.</p>
+            </div>
+            <div class="card-viz" aria-hidden="true">
+              <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#0066cc" stop-opacity="0.5"/>
+                    <stop offset="100%" stop-color="#0066cc" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- outer rings -->
+                <circle cx="100" cy="55" r="44" fill="none" stroke="#1d1d1f" stroke-opacity="0.08" stroke-width="1"/>
+                <circle cx="100" cy="55" r="28" fill="none" stroke="#1d1d1f" stroke-opacity="0.14" stroke-width="1"/>
+                <circle cx="100" cy="55" r="14" fill="none" stroke="#0066cc" stroke-opacity="0.4" stroke-width="1"/>
+                <!-- glow -->
+                <circle cx="100" cy="55" r="22" fill="url(#g1)"/>
+                <!-- consciousness pin -->
+                <circle cx="100" cy="55" r="3.5" fill="#0066cc"/>
+                <!-- ticks -->
+                <g stroke="#1d1d1f" stroke-opacity="0.18">
+                  <line x1="56"  y1="55" x2="62"  y2="55"/>
+                  <line x1="138" y1="55" x2="144" y2="55"/>
+                  <line x1="100" y1="11" x2="100" y2="17"/>
+                  <line x1="100" y1="93" x2="100" y2="99"/>
+                </g>
+              </svg>
+            </div>
+            <div class="card-foot">
+              <span>의식 ≈ 계산 가능</span>
+            </div>
+          </article>
+
+          <!-- CARD 2 -->
+          <article class="util-card">
+            <div class="card-head">
+              <span class="card-num">02</span>
+              <span class="card-tag">ABUNDANCE</span>
+            </div>
+            <div class="card-body">
+              <h3>다수성</h3>
+              <p>그 문명은 시뮬레이션을 오락·연구·그 외의 목적으로 수십억 개 운영할 것이다.</p>
+            </div>
+            <div class="card-viz" aria-hidden="true">
+              <svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg">
+                <!-- dot grid: 11×6 = 66 sims; one highlighted as "this one" -->
+                <g fill="#1d1d1f" fill-opacity="0.18">
+                  <!-- generated grid -->
+                </g>
+                <g id="dot-grid"></g>
+                <text x="195" y="103" text-anchor="end" font-family="Inter" font-size="11" font-weight="600" fill="#0066cc" letter-spacing="0.06em">N → ∞</text>
+              </svg>
+            </div>
+            <div class="card-foot">
+              <span>1 현실 → N 시뮬레이션</span>
+            </div>
+          </article>
+
+          <!-- CARD 3 -->
+          <article class="util-card">
+            <div class="card-head">
+              <span class="card-num">03</span>
+              <span class="card-tag">UNAWARENESS</span>
+            </div>
+            <div class="card-body">
+              <h3>비인지</h3>
+              <p>시뮬레이션 안의 모의된 개체는 자신이 그 안에 있다는 것을 눈치채지 못한다.</p>
+            </div>
+            <div class="card-viz card-viz-question" aria-hidden="true">
+              <span class="question-word">reality<span class="q">?</span></span>
+            </div>
+            <div class="card-foot">
+              <span>당신이 지금 그렇듯이.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ §02 NESTED ============ -->
+    <section id="nested" class="tile-nested">
+      <div class="header-row">
+        <p class="kicker">§02&nbsp;&nbsp;—&nbsp;&nbsp;RECURSION</p>
+        <h2 class="t-display-lg" style="color:#fff">당신은 몇 층 깊이에 있는가.</h2>
+        <p class="lede" style="color:var(--body-muted-dark)">
+          한 현실은 시뮬레이션을 만듭니다. 그 시뮬레이션은 자신의 시뮬레이션을 또 만듭니다.
+          <strong>당신은 이 중 어느 층에 있는지 알 수 없습니다.</strong>
+          캔버스를 클릭해 한 층 더 들어가 보세요.
+        </p>
+      </div>
+
+      <div class="nested-canvas-wrap">
+        <canvas id="nested-canvas" aria-label="중첩 시뮬레이션 시각화"></canvas>
+
+        <!-- 위쪽 HUD: 현재 위치 정보 -->
+        <div class="nested-hud">
+          <div class="stat">
+            <span class="label">당신 위의 현실 수</span>
+            <strong id="depth-readout">0</strong>
+            <span class="sub" id="depth-sub">기저 현실 가정</span>
+          </div>
+          <div class="stat align-right">
+            <span class="label">기저 현실일 확률</span>
+            <strong id="prob-readout" class="prob">100<span class="unit">%</span></strong>
+            <span class="sub" id="prob-sub">1 / 1</span>
+          </div>
+        </div>
+
+        <!-- 아래쪽 컨트롤 -->
+        <div class="nested-controls" role="group" aria-label="시뮬레이션 컨트롤">
+          <button id="step-in" type="button" class="step">↓ 한 층 더 깊이</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button id="speed-pause"  type="button" class="is-active">⏸ 정지</button>
+          <button id="speed-slow"   type="button">▶ 느리게</button>
+          <button id="speed-normal" type="button">▶▶ 보통</button>
+          <button id="speed-fast"   type="button">▶▶▶ 빠르게</button>
+        </div>
+      </div>
+
+      <!-- 동적 내러티브 캡션 (깊이에 따라 메시지 변경) -->
+      <div class="nested-narrative">
+        <span class="badge" id="narrative-badge">LV 0</span>
+        <p id="narrative-text">당신이 ‘기저 현실’에 있다고 가정해 봅시다. 캔버스 안 7개의 작은 원은 이 현실이 돌릴 시뮬레이션들입니다.</p>
+      </div>
+
+      <!-- 계층 경로 시각화 (breadcrumb-like): 기저 → 시뮬 → 시뮬 → ... → 당신 -->
+      <div class="depth-chain" aria-label="현재 계층">
+        <div class="chain-track" id="chain-track">
+          <span class="chain-node base" title="기저 현실">기저 현실</span>
+          <span class="chain-you">당신</span>
+        </div>
+        <p class="chain-foot">위에서 아래로 — 당신을 시뮬레이션하는 현실의 사슬</p>
+      </div>
+    </section>
+
+    <!-- ============ §03 ODDS ============ -->
+    <section id="odds" class="tile parchment">
+      <div class="tile-inner">
+        <p class="kicker">§03&nbsp;&nbsp;—&nbsp;&nbsp;PROBABILITY</p>
+        <h2 class="t-display-lg">기저 현실일 확률은 얼마인가.</h2>
+        <p class="lede">
+          한 기저 현실이 N개의 시뮬레이션을 굴린다면, 무작위로 뽑힌 의식이 기저 현실에 있을 확률은
+          <strong>1 / (1 + N)</strong> 입니다. 슬라이더를 움직여 보세요.
+        </p>
+
+        <div class="odds-shell">
+          <div class="odds-shell-head">
+            <h3>한 문명이 굴리는 시뮬레이션 수</h3>
+            <output id="sim-count-out" class="big-readout">1,000</output>
+          </div>
+          <div class="slider-row">
+            <span>10⁰</span>
+            <input type="range" id="sim-count" min="0" max="9" value="3" />
+            <span>10⁹</span>
+          </div>
+
+          <div class="odds-pair">
+            <div class="odds-cell real">
+              <span class="label">기저 현실일 확률</span>
+              <span class="value" id="p-real">0.0999%</span>
+              <div class="odds-bar"><i id="bar-real"></i></div>
+            </div>
+            <div class="odds-cell sim">
+              <span class="label">시뮬레이션일 확률</span>
+              <span class="value" id="p-sim">99.9001%</span>
+              <div class="odds-bar"><i id="bar-sim"></i></div>
+            </div>
+          </div>
+
+          <p class="odds-foot">
+            ※ 보스트롬의 단순 가정에 따른 베이즈 추론. N이 1,000개만 되어도 기저 현실 확률은 0.1% 미만으로 떨어집니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ §04 QUOTE ============ -->
+    <section id="quote" class="quote-tile">
+      <div class="quote-mark" aria-hidden="true">”</div>
+      <blockquote>
+        <p>만약 우리가 시뮬레이션을 만들 수 있는 후기 문명으로 발전한다면, 우리는 거의 확실히 이미 시뮬레이션 안에 있는 셈이다.</p>
+        <cite>— <em>Nick Bostrom</em>&nbsp;&nbsp;·&nbsp;&nbsp;<span class="cite-title">Are You Living in a Computer Simulation?</span>&nbsp;&nbsp;(2003)</cite>
+      </blockquote>
+
+      <div class="references">
+        <h4>References</h4>
+        <ul>
+          <li><span class="ref-label">Wikipedia</span><a href="https://ko.m.wikipedia.org/wiki/%EB%AA%A8%EC%9D%98%EC%8B%A4%ED%97%98_%EA%B0%80%EC%84%A4" target="_blank" rel="noopener">모의실험 가설 ›</a></li>
+          <li><span class="ref-label">Paper</span><span>Bostrom, N. (2003). <em>Philosophical Quarterly</em>, Vol. 53, No. 211, pp. 243–255.</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <p>SIMULE — an interactive thought experiment about the simulation hypothesis.</p>
+      <p class="muted">이 페이지 또한 어느 시뮬레이션 안에서 렌더링되고 있다.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="simulation.js"></script>
+  <script>
+    // build the dot grid for ABUNDANCE card once on load
+    (function () {
+      const host = document.getElementById('dot-grid');
+      if (!host) return;
+      const cols = 13, rows = 7;
+      const xs = 200 / (cols + 1);
+      const ys = 110 / (rows + 1);
+      let svg = '';
+      for (let r = 1; r <= rows; r++) {
+        for (let c = 1; c <= cols; c++) {
+          // highlighted dot at row 3, col 7
+          const isHi = (r === 3 && c === 7);
+          const fill = isHi ? '#0066cc' : '#1d1d1f';
+          const op = isHi ? 1 : 0.20;
+          const rad = isHi ? 2.2 : 1.4;
+          svg += `<circle cx="${(c*xs).toFixed(2)}" cy="${(r*ys).toFixed(2)}" r="${rad}" fill="${fill}" fill-opacity="${op}"/>`;
+        }
+      }
+      host.insertAdjacentHTML('beforeend', svg);
+    })();
+  </script>
+</body>
+</html>
